@@ -1138,7 +1138,7 @@ components['period-picker'] = {
 components['bar-chart'] = {
   props: { labels: Array, series: Array, height: { type: Number, default: 220 } },
   computed: {
-    max() { const m = Math.max(1, ...this.series.flatMap(s => s.values)); const p = Math.pow(10, Math.floor(Math.log10(m))); return Math.ceil(m / p) * p; },
+    max() { const m = Math.max(1000, ...this.series.flatMap(s => s.values)); const p = Math.pow(10, Math.floor(Math.log10(m))); return Math.ceil(m / p) * p; },
     W() { return 640; }, padL() { return 54; }, ticks() { return [0, .25, .5, .75, 1].map(t => t * this.max); },
     bw() { const g = (this.W - this.padL - 10) / this.labels.length; return { g, b: Math.min(26, (g - 14) / this.series.length) }; }
   },
@@ -1221,7 +1221,7 @@ components['app-shell'] = {
         { h: 'Purchasing', p: 'purchasing' }, { to: 'vendors', l: 'Vendors', i: '◎', p: 'purchasing' }, { to: 'docs/purchase_order', l: 'Purchase Orders', i: '⇩', p: 'purchasing' }, { to: 'docs/bill', l: 'Vendor Bills', i: '⎙', p: 'purchasing' },
         { h: 'Money', p: 'finance' }, { to: 'payments', l: 'Payments', i: '⇄', p: 'finance' }, { to: 'expenses', l: 'Expenses', i: '↘', p: 'finance' }, { to: 'reports', l: 'Reports', i: '▥', p: 'finance' },
         { h: 'Communication' }, { to: 'outbox', l: 'Email outbox', i: '✉', cnt: can('send_emails') ? S.emails.filter(e => e.status === 'queued').length : 0 },
-        { h: 'Catalog' }, { to: 'products', l: 'Products & services', i: '▦' }, { to: 'licenses', l: 'Licenses & renewals', i: '⟳', cnt: this.expiringCount },
+        { h: 'Catalog' }, { to: 'products', l: 'Products & services', i: '▦' }, { to: 'licenses', l: 'Licenses & renewals', i: '↻', cnt: this.expiringCount },
         { h: 'System' }, { to: 'automations', l: 'Automations', i: '⏱' }, { to: 'settings', l: 'Settings', i: '⚙' }
       ].filter(n => !n.p || can(n.p));
     },
@@ -1281,7 +1281,7 @@ components['app-shell'] = {
           <select class="inp w" style="padding:4px 6px" :value="S.profile && S.profile.id" @change="viewAs($event.target.value)"><option v-for="u in S.profiles.filter(u=>u.active)" :key="u.id" :value="u.id">{{u.full_name}}</option></select></label>
         <div class="user"><div class="avatar">{{initials(S.profile && (S.profile.full_name || S.profile.email))}}</div>
           <div class="nm">{{S.profile && (S.profile.full_name || S.profile.email)}}<div class="muted small">{{S.profile && S.profile.role}}</div></div>
-          <button class="btn sm ghost" title="Sign out" @click="signOut">⏻</button></div>
+          <button class="btn sm ghost" title="Sign out" aria-label="Sign out" @click="signOut" style="display:inline-flex;align-items:center;gap:4px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button></div>
       </div>
       <div class="content"><component :is="page" :key="S.route.parts.slice(0,3).join('/')"/></div>
     </div>
@@ -2428,7 +2428,7 @@ components['ai-panel'] = {
   watch: { count() { this.scroll(); } },
   template: `<div class="ai-panel">
     <div class="ai-h"><b>✦ Hesn Assistant</b><span class="muted small">Groq · {{aiCfg().model.split('/').pop()}}</span><span class="spacer"></span>
-      <button class="btn sm ghost" title="New chat" @click="clear">⟲</button><button class="x" @click="S.ai.open=false">×</button></div>
+      <button class="btn sm ghost" title="New chat" @click="clear">↺</button><button class="x" @click="S.ai.open=false">×</button></div>
     <div class="ai-list" ref="list">
       <div v-if="!shown.length" class="ai-empty"><p>Ask me about your clients, documents and numbers — or tell me what to do. I'll ask you to confirm before changing anything.</p>
         <a v-for="e in examples" :key="e" class="pill" style="display:inline-block;margin:3px" @click="use(e)">{{e}}</a></div>
